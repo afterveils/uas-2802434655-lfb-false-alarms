@@ -1,0 +1,17 @@
+{
+  "dataset": "London Fire Brigade Incident Records",
+  "publisher": "London Fire Brigade, via the London Datastore",
+  "page": "https://data.london.gov.uk/dataset/london-fire-brigade-incident-records-em8xy",
+  "licence": "Open Government Licence v2",
+  "files": {
+    "lfb_incidents_2018_2023.parquet": "https://data.london.gov.uk/download/em8xy/f5066d66-c7a3-415f-9629-026fbda61822/LFB%20Incident%20data%20from%202018%20-%202023.xlsx",
+    "lfb_incidents_2024_2026.parquet": "https://data.london.gov.uk/download/em8xy/58m/LFB%20Incident%20data%20from%202024%20onwards.xlsx"
+  },
+  "extracted": "2026-12-13",
+  "period": [
+    "2018-01-01",
+    "2026-10-30"
+  ],
+  "rows": 1068538,
+  "columns": 39
+}
