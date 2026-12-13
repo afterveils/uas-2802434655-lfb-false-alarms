@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>London Fire Brigade false alarms dashboard</title>
+<meta name="description" content="Automatic false alarm call-outs at London Fire Brigade, 2018 to 2026: workload, policy effect, forecast, fire risk and a response plan.">
+<style>
+:root{--ink:#23292F;--mute:#4A525A;--line:#D5DADF;--edge:#858D95;--page:#F3F5F7;--panel:#fff;--blue:#1C6DA6;--amber:#C87400;--red:#B3261E;--violet:#7A55B8;--grey:#868E96}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:4rem}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:#155A8A}
+button,select,summary,input[type=checkbox],label[for]{cursor:pointer}
+button,select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--edge);border-radius:4px;padding:.4rem .75rem;min-height:2.5rem}
+button:hover,select:hover{border-color:var(--ink);background:#F0F3F5}
+button:active{background:#DFE5EA}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+:focus-visible{outline:3px solid #1C6DA6;outline-offset:2px}
+header :focus-visible,nav :focus-visible{outline-color:#FFC266}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.6rem 1rem;z-index:20}
+.skip:focus{left:1rem}
+.wrap{max-width:82rem;margin:0 auto;padding:0 1.5rem}
+header{background:var(--ink);color:#fff;padding:1.75rem 0 1.5rem}
+h1{font-size:2rem;line-height:1.2;margin:0}
+header p{margin:.4rem 0 0;max-width:62rem;color:#E4E8EB}
+header .answer{font-size:1.15rem;color:#fff;margin-top:.9rem}
+nav{position:sticky;top:0;background:var(--ink);border-top:1px solid #4A525A;z-index:10}
+nav ul{display:flex;flex-wrap:wrap;gap:0 1.75rem;list-style:none;margin:0;padding:0}
+nav a{display:block;color:#fff;text-decoration:none;padding:.65rem 0}
+nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+section{padding:2rem 0 .5rem}
+h2{font-size:1.45rem;line-height:1.3;margin:0 0 .35rem}
+.lead{margin:0 0 1.1rem;max-width:62rem;color:var(--mute)}
+h3{font-size:1.05rem;margin:0 0 .25rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.1rem 1.2rem;min-width:0}
+.panel>p{margin:0 0 .75rem;color:var(--mute);font-size:.94rem;max-width:46rem}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.filters{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:end}
+.filters label{display:block;font-size:.88rem;font-weight:600;margin-bottom:.2rem}
+.filters select{min-width:13rem;max-width:100%}
+.panel>p.status{flex:1 1 100%;margin:0;max-width:none;font-size:.94rem;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin:1rem 0 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:.85rem 1rem}
+.kpi dt{font-size:.9rem;color:var(--mute)}
+.kpi dd{margin:0;font-size:1.75rem;font-weight:600;line-height:1.25}
+.kpi dd small{display:block;font-size:.86rem;font-weight:400;color:var(--mute);line-height:1.4}
+.legend{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;list-style:none;padding:0;margin:0 0 .4rem;font-size:.88rem}
+.legend li{display:flex;align-items:center;gap:.45rem}
+.legend i{width:1.1rem;height:.28rem;border-radius:2px}
+.legend i.sq{width:.8rem;height:.8rem}
+.legend i.dash{height:0;border-top:2px dashed var(--mute);border-radius:0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:.8rem "Segoe UI",system-ui,Arial,sans-serif;fill:var(--ink)}
+svg text.ax{fill:var(--mute)}
+svg .g{stroke:#E6E9EC}
+.hit{fill:transparent}
+.hit:hover{fill:rgba(35,41,47,.06)}
+#tip{position:fixed;z-index:30;pointer-events:none;background:var(--ink);color:#fff;border-radius:4px;padding:.5rem .7rem;font-size:.86rem;line-height:1.45;max-width:20rem;visibility:hidden}
+#tip b{display:block}
+#tip span{display:flex;justify-content:space-between;gap:1.2rem}
+.tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;max-width:34rem}
+.tiles button{padding:0;min-height:0;aspect-ratio:1;border:1px solid rgba(35,41,47,.35);border-radius:3px;font-size:.78rem;line-height:1.15;font-weight:600}
+.tiles button small{display:block;font-weight:400;font-size:.74rem}
+.tiles button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.tiles button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+caption{text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:.35rem}
+th,td{text-align:right;padding:.38rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child,.l{text-align:left!important}
+td.l{white-space:nowrap}
+thead th{border-bottom:1px solid var(--edge);font-weight:600}
+tbody th{font-weight:400}
+.scroll{overflow-x:auto}
+details{margin-top:.6rem;font-size:.92rem}
+summary{color:#155A8A;width:max-content;max-width:100%}
+details .scroll{max-height:20rem;overflow:auto;margin-top:.5rem}
+.buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .8rem}
+.meter{position:relative;height:1.35rem;background:#E3E7EB;border-radius:3px;margin:.3rem 0 .25rem}
+.meter div{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:3px;max-width:100%}
+.meter.over div{background:var(--red)}
+.note{margin:.4rem 0 0;font-size:.94rem}
+.note.warn{font-weight:600}
+.pick{display:flex;gap:.55rem;align-items:flex-start}
+.pick input{width:1.15rem;height:1.15rem;margin:.15rem 0 0;accent-color:var(--ink);flex:none}
+tr.on{background:#EEF5FA}
+footer{margin-top:2.5rem;padding:1.5rem 0 2.5rem;border-top:1px solid var(--line);background:#fff;font-size:.94rem}
+footer p{max-width:62rem;margin:.4rem 0}
+.err{background:#fff;border:2px solid var(--red);padding:1rem;margin:1rem 0}
+@media (max-width:64rem){.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.kpis{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}}
+@media (max-width:40rem){.wrap{padding:0 1rem}h1{font-size:1.6rem}nav{position:static}.filters select{min-width:0;width:100%}.filters>div{flex:1 1 100%}.panel{padding:.9rem}.tiles button small{display:none}td.l{white-space:normal}th,td{padding:.38rem .35rem}.kpis,#l-kpi{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.6rem}.kpi{padding:.7rem .75rem}.kpi dd{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the dashboard</a>
+<header><div class="wrap">
+  <h1>When the alarm is not a fire</h1>
+  <p>Automatic false alarms at London Fire Brigade, January 2018 to October 2026</p>
+  <p class="answer" id="answer"></p>
+</div></header>
+<nav aria-label="Sections"><div class="wrap"><ul>
+  <li><a href="#workload">Workload</a></li><li><a href="#policy">2024 policy</a></li><li><a href="#forecast">Next 12 months</a></li><li><a href="#risk">Fire risk</a></li><li><a href="#plan">Response plan</a></li>
+</ul></div></nav>
+<main id="main" class="wrap">
+  <noscript><p class="err">This dashboard needs JavaScript. The same figures are in the notebook and the report in the repository.</p></noscript>
+  <div id="error" role="alert"></div>
+
+  <section id="workload" aria-labelledby="h-w">
+    <h2 id="h-w">How much work do automatic false alarms cause?</h2>
+    <p class="lead" id="t-w"></p>
+    <div class="panel filters">
+      <div><label for="f-b">Borough</label><select id="f-b"></select></div>
+      <div><label for="f-c">Building class</label><select id="f-c"></select></div>
+      <div><label for="f-p">Period</label><select id="f-p"></select></div>
+      <div><button type="button" id="reset">Reset filters</button></div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+    <dl class="kpis" id="kpis"></dl>
+    <div class="grid">
+      <div class="panel s7"><h3>Incidents per day by outcome</h3><p>Three-month average. The shaded months are the selected period.</p><div id="c-trend"></div></div>
+      <div class="panel s5"><h3>Automatic false alarms by borough</h3><p>One square per borough, placed roughly as on the map. Select a square to filter the page.</p><div class="tiles" id="c-map" role="group" aria-label="Filter by borough"></div><p class="note" id="map-scale"></p></div>
+      <div class="panel s12"><h3>Engine turnouts to automatic false alarms by type of building</h3><p id="t-where"></p><div id="c-prem"></div></div>
+    </div>
+  </section>
+
+  <section id="policy" aria-labelledby="h-p">
+    <h2 id="h-p">What did the October 2024 policy change?</h2>
+    <p class="lead" id="t-p"></p>
+    <div class="grid">
+      <div class="panel s7"><h3>Alarm call-outs per quarter, non-residential buildings</h3><p id="p-scope"></p><div id="c-policy"></div></div>
+      <div class="panel s5"><h3>Before and after</h3><p>October 2023 to September 2024 against November 2025 to October 2026.</p><div class="scroll"><table id="c-effect"></table></div></div>
+    </div>
+  </section>
+
+  <section id="forecast" aria-labelledby="h-f">
+    <h2 id="h-f">How many alarm call-outs should the Brigade expect next year?</h2>
+    <p class="lead" id="t-f"></p>
+    <div class="grid">
+      <div class="panel s8"><h3 id="f-title"></h3><p>Call-outs per day. The violet line is the prediction for a year the model had not seen.</p><div class="buttons" id="f-btn" role="group" aria-label="Group of buildings"></div><div id="c-fc"></div></div>
+      <div class="panel s4"><h3>Forecast and error</h3><p>MAPE is the average error on the held-out year.</p><div class="scroll"><table id="c-out"></table></div></div>
+    </div>
+  </section>
+
+  <section id="risk" aria-labelledby="h-r">
+    <h2 id="h-r">Which alarms are likely to be a real fire?</h2>
+    <p class="lead" id="t-r"></p>
+    <div class="grid">
+      <div class="panel s7"><h3>Predicted fire share by type of building and time</h3><p id="r-note"></p><div id="c-risk"></div></div>
+      <div class="panel s5"><h3>What drives the prediction</h3><p>Loss of PR-AUC when one input is shuffled.</p><div id="c-imp"></div>
+        <h3 style="margin-top:1.2rem">Model comparison on the test year</h3><div class="scroll"><table id="c-model"></table></div></div>
+    </div>
+  </section>
+
+  <section id="plan" aria-labelledby="h-l">
+    <h2 id="h-l">Which buildings should get a lighter first response next?</h2>
+    <p class="lead" id="t-l"></p>
+    <div class="panel"><h3>Choose a plan or build your own</h3><p>Pick a preset, then tick or untick rules in the table. All figures are for the next 12 months.</p>
+      <div class="buttons" id="l-btn" role="group" aria-label="Preset plans"></div>
+      <dl class="kpis" id="l-kpi" style="grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))"></dl>
+      <p style="margin:1rem 0 0" id="l-text" aria-live="polite"></p>
+      <div class="meter" id="l-meter" aria-hidden="true"><div></div></div>
+      <p class="note" id="l-warn"></p>
+    </div>
+    <div class="grid">
+      <div class="panel s7"><h3>Rules</h3><div class="scroll"><table id="c-rules"></table></div>
+        <details id="more"><summary>Show the 14 rules that are not eligible</summary><div class="scroll" style="max-height:none"><table id="c-rules2"></table></div></details></div>
+      <div class="panel s5"><h3>Turnouts saved for each level of risk</h3><p>The line is the best possible plan for every risk budget.</p><div id="c-front"></div>
+        <h3 style="margin-top:1.2rem">If an assumption is wrong</h3><div class="scroll"><table id="c-sens"></table></div></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p><strong>Data.</strong> London Fire Brigade Incident Records from the <a href="https://data.london.gov.uk/dataset/london-fire-brigade-incident-records-em8xy">London Datastore</a>, <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/">Open Government Licence v2</a>, 1 January 2018 to 30 October 2026. 31 December 2023 is missing in the source.</p>
+  <p><strong>Limits.</strong> The data holds attended incidents only. It does not say whether an alarm or a person reported a fire, so the fire shares overstate the risk and serve to compare types of building. Fires affected means fires whose first response would be lighter.</p>
+  <p>Kingbert Novrian Suwono, 2802434655, Enterprise Analytics final exam. <a href="https://github.com/afterveils/uas-2802434655-lfb-false-alarms">Notebook, report and data on GitHub</a></p>
+</div></footer>
+<div id="tip" aria-hidden="true"></div>
+<script>
+"use strict";
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s), nf=new Intl.NumberFormat("en-GB",{maximumFractionDigits:0});
+const nt=new Intl.NumberFormat("en-GB",{maximumFractionDigits:2}), n0=v=>nf.format(Math.round(v)), pct=(v,d=1)=>(v*100).toFixed(d)+"%", sign=(v,d=1)=>(v>=0?"+":"−")+Math.abs(v*100).toFixed(d)+"%";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const INK="#23292F",MUTE="#4A525A",BLUE="#1C6DA6",AMBER="#C87400",RED="#B3261E",VIOLET="#7A55B8",GREY="#868E96";
+const OUT_COLOR={"Automatic false alarm":AMBER,"Special service":BLUE,"Other false alarm":GREY,"Fire":RED};
+const CLASS_COLOR=[BLUE,VIOLET,AMBER,GREY], CLASS_NAME=["Homes and other sleeping risk","Exempt buildings","Covered by the 2024 policy","Outdoor, vehicles, unknown"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], mname=m=>MON[+m.slice(5)-1]+" "+m.slice(0,4);
+
+/* ---------- data ---------- */
+const unpack=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+const NM=D.months.length,NB=D.boroughs.length,NC=4,NO=D.outcomes.length,NP=D.premises.length,NW=2;
+const A={inc:unpack(D.incidents,Uint16Array),turn:unpack(D.alarm_turnouts,Uint16Array),cost:unpack(D.alarm_cost,Uint32Array),gc:unpack(D.group_callouts,Uint16Array),gt:unpack(D.group_turnouts,Uint16Array)};
+const AFA=D.outcomes.indexOf("Automatic false alarm"), at=m=>D.months.indexOf(m);
+const POLICY=at("2024-11");
+const PERIODS=[{id:"latest",name:"Latest year (Nov 2025 to Oct 2026)",a:at("2025-11"),z:at("2026-10")},{id:"before",name:"Year before the policy (Oct 2023 to Sep 2024)",a:at("2023-10"),z:at("2024-09")},
+  ...[2025,2024,2023,2022,2021,2020,2019,2018].map(y=>({id:""+y,name:"Calendar year "+y,a:at(y+"-01"),z:at(y+"-12")}))];
+const S={b:-1,c:-1,p:0,f:0,plan:new Set()};
+const range=(n,pick)=>pick<0?[...Array(n).keys()]:[pick];
+function total(arr,m0,m1,o){ // arr: month x borough x class (x outcome)
+  let t=0; const w=o===undefined?1:NO;
+  for(let m=m0;m<=m1;m++)for(const b of range(NB,S.b))for(const c of range(NC,S.c))t+=arr[((m*NB+b)*NC+c)*w+(o||0)];
+  return t;
+}
+function group(arr,m0,m1,p,w,b=S.b){ // arr: month x borough x premises x window
+  let t=0; for(let m=m0;m<=m1;m++)for(const k of range(NB,b))for(const q of range(NW,w))t+=arr[((m*NB+k)*NP+p)*NW+q];
+  return t;
+}
+const days=(a,z)=>{let t=0;for(let m=a;m<=z;m++)t+=D.days[m];return t};
+const place=()=>S.b<0?"all of London":D.boroughs[S.b];
+
+/* ---------- tooltip ---------- */
+const tip=$("#tip");
+function show(html,x,y){tip.innerHTML=html;const r=tip.getBoundingClientRect();let l=x+14,t=y+14;if(l+r.width>innerWidth-8)l=x-r.width-14;if(t+r.height>innerHeight-8)t=y-r.height-14;tip.style.left=Math.max(8,l)+"px";tip.style.top=Math.max(8,t)+"px";tip.style.visibility="visible"}
+const hide=()=>{tip.style.visibility="hidden"};
+addEventListener("scroll",hide,{passive:true});addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+const tipRows=(head,rows)=>`<b>${esc(head)}</b>`+rows.map(r=>`<span>${esc(r[0])}<em style="font-style:normal">${esc(r[1])}</em></span>`).join("");
+
+/* ---------- chart pieces ---------- */
+function ticks(max,n=5){const raw=max/n,p=10**Math.floor(Math.log10(raw)),s=[1,2,2.5,5,10].map(k=>k*p).find(k=>k>=raw);const out=[];for(let v=0;v<=max*1.0001;v+=s)out.push(+v.toFixed(6));return out}
+const legend=items=>`<ul class="legend">${items.map(i=>`<li><i class="${i.kind||""}" style="${i.kind==="dash"?"":"background:"+i.color}"></i>${esc(i.name)}</li>`).join("")}</ul>`;
+function asTable(head,rows){return `<details><summary>Show as table</summary><div class="scroll" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${head.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div></details>`}
+const keepOpen=(el,html)=>{const d=el.querySelector("details"),open=d&&d.open;el.innerHTML=html;if(open)el.querySelector("details").open=true};
+
+function lineChart(el,{x,series,height=270,fmt=v=>v.toFixed(0),label,shade,marks=[],band,xTick,xName=v=>v,table=true}){
+  const W=Math.max(280,el.clientWidth),H=height,L=48,R=12,T=14,B=26,n=x.length;
+  const top=Math.max(1,...series.flatMap(s=>s.values.filter(v=>v!=null)),...(band?band.hi.filter(v=>v!=null):[])),tk=ticks(top*1.06),max=Math.max(top*1.06,tk.at(-1));
+  const X=i=>L+(W-L-R)*(n>1?i/(n-1):.5),Y=v=>T+(H-T-B)*(1-v/max);
+  const path=v=>{let d="",pen=false;v.forEach((q,i)=>{if(q==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(q).toFixed(1);pen=true});return d};
+  let g=tk.map(v=>`<line class="g" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${nt.format(v)}</text>`).join("");
+  if(shade)g=`<rect x="${X(shade[0])}" width="${X(shade[1])-X(shade[0])}" y="${T}" height="${H-T-B}" fill="#EEF1F4"/>`+g;
+  let last=-99;g+=x.map((v,i)=>{const s=xTick(v,i);if(!s||X(i)-last<44)return"";last=X(i);return`<text class="ax" x="${X(i)}" y="${H-6}" text-anchor="middle">${s}</text>`}).join("");
+  if(band){const idx=band.lo.map((v,i)=>v==null?-1:i).filter(i=>i>=0);g+=`<path d="M${idx.map(i=>X(i)+","+Y(band.hi[i])).join("L")}L${idx.slice().reverse().map(i=>X(i)+","+Y(band.lo[i])).join("L")}Z" fill="${AMBER}" opacity=".18"/>`}
+  g+=marks.map(m=>`<line x1="${X(m.i)}" x2="${X(m.i)}" y1="${T}" y2="${H-B}" stroke="${MUTE}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${X(m.i)-6}" y="${T+10}" text-anchor="end" class="ax">${m.text}</text>`).join("");
+  g+=series.map(s=>`<path d="${path(s.values)}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round"/>`).join("");
+  const items=series.map(s=>({name:s.name,color:s.color}));if(band)items.push({name:"95% interval",color:"#F2DDBD",kind:"sq"});
+  keepOpen(el,legend(items)+`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" tabindex="0" aria-label="${esc(label)}. Use the left and right arrow keys to read values.">${g}<g class="cur"></g><rect class="over" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/></svg>`
+    +(table?asTable(["Month",...series.map(s=>s.name)],x.map((v,i)=>[xName(v),...series.map(s=>s.values[i]==null?"":fmt(s.values[i]))]).reverse()):""));
+  const svg=el.querySelector("svg"),cur=svg.querySelector(".cur");let at=n-1;
+  const draw=(i,px,py)=>{at=Math.max(0,Math.min(n-1,i));const live=series.filter(s=>s.values[at]!=null);
+    cur.innerHTML=`<line x1="${X(at)}" x2="${X(at)}" y1="${T}" y2="${H-B}" stroke="${INK}" stroke-width="1"/>`+live.map(s=>`<circle cx="${X(at)}" cy="${Y(s.values[at])}" r="4.5" fill="${s.color}" stroke="#fff" stroke-width="2"/>`).join("");
+    const r=svg.getBoundingClientRect();const rows=live.map(s=>[s.name,fmt(s.values[at])]);if(band&&band.lo[at]!=null)rows.push(["95% interval",fmt(band.lo[at])+" to "+fmt(band.hi[at])]);
+    show(tipRows(xName(x[at]),rows),px??r.left+X(at)*r.width/W,py??r.top+40)};
+  const clear=()=>{cur.innerHTML="";hide()};
+  svg.querySelector(".over").addEventListener("pointermove",e=>{const r=svg.getBoundingClientRect();draw(Math.round(((e.clientX-r.left)*W/r.width-L)/(W-L-R)*(n-1)),e.clientX,e.clientY)});
+  svg.addEventListener("pointerleave",clear);svg.addEventListener("blur",clear);
+  svg.addEventListener("keydown",e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();draw(at+k)}});
+}
+function barChart(el,rows,{fmt=n0,label,items,head,row=24,left=190}){
+  const W=Math.max(280,el.clientWidth),L=Math.min(left,W*.52),R=64,H=rows.length*row+4,max=Math.max(1e-9,...rows.map(r=>r.value)),X=v=>(W-L-R)*Math.max(0,v)/max;
+  const g=rows.map((r,i)=>{const y=i*row+4,w=Math.max(r.value>0?1.5:0,X(r.value));return`<text x="${L-8}" y="${y+row/2+1}" text-anchor="end">${esc(r.name)}</text><rect x="${L}" y="${y}" width="${w}" height="${row-9}" rx="${Math.min(3,w/2)}" fill="${r.color}"/><text x="${L+w+6}" y="${y+row/2+1}">${fmt(r.value)}</text><rect class="hit" data-i="${i}" x="0" y="${y-4}" width="${W}" height="${row}"/>`}).join("");
+  keepOpen(el,(items?legend(items):"")+`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(label)}">${g}</svg>`+(head?asTable(head,rows.map(r=>r.cells)):""));
+  el.querySelector("svg").addEventListener("pointermove",e=>{const i=e.target.dataset?.i;i===undefined?hide():show(tipRows(rows[i].name,rows[i].tip),e.clientX,e.clientY)});
+  el.querySelector("svg").addEventListener("pointerleave",hide);
+}
+const kpi=(name,value,note)=>`<div class="kpi"><dt>${esc(name)}</dt><dd>${esc(value)}<small>${esc(note)}</small></dd></div>`;
+
+/* ---------- workload ---------- */
+const TILE={"Enfield":[4,0,"ENF"],"Harrow":[2,1,"HRW"],"Barnet":[3,1,"BRN"],"Haringey":[4,1,"HGY"],"Waltham Forest":[5,1,"WTH"],"Hillingdon":[0,2,"HDN"],"Ealing":[1,2,"ELG"],"Brent":[2,2,"BRT"],"Camden":[3,2,"CMD"],"Islington":[4,2,"ISL"],"Hackney":[5,2,"HCK"],"Redbridge":[6,2,"RDB"],"Havering":[7,2,"HVG"],
+"Hounslow":[0,3,"HNS"],"Hammersmith and Fulham":[1,3,"HMS"],"Kensington and Chelsea":[2,3,"KNS"],"Westminster":[3,3,"WST"],"City of London":[4,3,"CTY"],"Tower Hamlets":[5,3,"TOW"],"Newham":[6,3,"NWM"],"Barking and Dagenham":[7,3,"BAR"],"Richmond upon Thames":[1,4,"RCH"],"Wandsworth":[2,4,"WNS"],"Lambeth":[3,4,"LAM"],"Southwark":[4,4,"SWR"],"Lewisham":[5,4,"LSH"],"Greenwich":[6,4,"GRN"],"Bexley":[7,4,"BXL"],
+"Kingston upon Thames":[2,5,"KNG"],"Merton":[3,5,"MRT"],"Croydon":[4,5,"CRD"],"Bromley":[5,5,"BRM"],"Sutton":[3,6,"STN"]};
+const STOPS=[[253,241,222],[240,186,104],[200,116,0],[110,61,0]];
+const lum=c=>{const f=c.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
+function shadeOf(t){const k=Math.min(2,Math.floor(t*3)),u=t*3-k,c=STOPS[k].map((v,i)=>Math.round(v+(STOPS[k+1][i]-v)*u)),l=lum(c);return{bg:`rgb(${c})`,fg:1.05/(l+.05)>(l+.05)/(lum([35,41,47])+.05)?"#fff":INK}}
+
+function workload(){
+  const P=PERIODS[S.p],k=(a,z)=>{const inc=D.outcomes.reduce((t,_,o)=>t+total(A.inc,a,z,o),0),al=total(A.inc,a,z,AFA);return{inc,al,share:inc?al/inc:0,turn:total(A.turn,a,z),cost:total(A.cost,a,z)}};
+  const now=k(P.a,P.z),prev=P.a>=12?k(P.a-12,P.z-12):null,d=f=>!prev?"no earlier year in the data":prev[f]?sign(now[f]/prev[f]-1)+" on the 12 months before":"none in the 12 months before";
+  $("#status").textContent=`Showing ${place()}, ${S.c<0?"all building classes":CLASS_NAME[S.c].toLowerCase()}, ${P.name.charAt(0).toLowerCase()+P.name.slice(1)}.`+(now.inc?"":" No incidents match these filters.");
+  $("#kpis").innerHTML=kpi("Incidents attended",n0(now.inc),d("inc"))+kpi("Automatic false alarms",n0(now.al),d("al"))
+    +kpi("Share of incidents",pct(now.share),prev?`${pct(prev.share)} in the 12 months before`:"no earlier year in the data")
+    +kpi("Engine turnouts to alarms",n0(now.turn),`${n0(now.turn/days(P.a,P.z))} a day, ${d("turn")}`)+kpi("Notional cost of alarms","£"+(now.cost>=1e6?(now.cost/1e6).toFixed(1)+"m":n0(now.cost)),d("cost"));
+  const per=D.outcomes.map((_,o)=>D.months.map((_,m)=>total(A.inc,m,m,o)/D.days[m])),smooth=v=>v.map((_,i)=>{const s=v.slice(Math.max(0,i-1),i+2);return s.reduce((a,b)=>a+b,0)/s.length});
+  const small=Math.max(...per.flat())<10;
+  lineChart($("#c-trend"),{x:D.months,series:D.outcomes.map((o,i)=>({name:o,color:OUT_COLOR[o],values:smooth(per[i])})),shade:[P.a,P.z],marks:[{i:POLICY,text:"Policy starts"}],fmt:v=>v.toFixed(small?1:0),label:"Incidents per day by outcome, "+place(),xTick:m=>m.endsWith("-01")?m.slice(0,4):"",xName:mname,height:390});
+  // map keeps all boroughs visible and ignores the borough filter
+  const keep=S.b,v=D.boroughs.map((_,b)=>{S.b=b;return total(A.inc,P.a,P.z,AFA)});S.b=keep;const hi=Math.max(1,...v),lo=Math.min(...v);
+  D.boroughs.forEach((b,i)=>{const e=$(`#c-map [data-b="${i}"]`),c=shadeOf(hi>lo?(v[i]-lo)/(hi-lo):0);e.style.background=c.bg;e.style.color=c.fg;e.setAttribute("aria-pressed",S.b===i);e.setAttribute("aria-label",`${b}, ${n0(v[i])} automatic false alarms`);e.querySelector("small").textContent=n0(v[i]);e.dataset.v=n0(v[i])});
+  $("#map-scale").textContent=`From ${n0(lo)} (lightest) to ${n0(hi)} (darkest) call-outs in the period.`;
+  const rows=D.premises.map((p,i)=>({name:p.name,cls:p.cls,value:group(A.gt,P.a,P.z,i,-1),calls:group(A.gc,P.a,P.z,i,-1)})).filter(r=>S.c<0||r.cls===S.c).sort((a,b)=>b.value-a.value);
+  if(!rows.length||!rows.some(r=>r.value)){$("#c-prem").innerHTML='<p class="note">No alarm call-outs in buildings match these filters. Choose another building class or reset the filters.</p>';return}
+  barChart($("#c-prem"),rows.map(r=>({name:r.name,value:r.value,color:CLASS_COLOR[r.cls],tip:[["Engine turnouts",n0(r.value)],["Call-outs",n0(r.calls)],["Engines per call-out",r.calls?(r.value/r.calls).toFixed(2):"none"]],cells:[r.name,CLASS_NAME[r.cls],n0(r.value),n0(r.calls)]})),
+    {label:"Engine turnouts by type of building",items:[...new Set(rows.map(r=>r.cls))].sort().map(c=>({name:CLASS_NAME[c],color:CLASS_COLOR[c],kind:"sq"})),head:["Type of building","Class","Turnouts","Call-outs"]});
+}
+
+/* ---------- policy ---------- */
+function policyView(){
+  $("#p-scope").textContent=`Showing ${place()}. The borough filter above applies here too.`;
+  const q0=at("2022-01"),quarters=[];for(let m=q0;m+2<=at("2026-09");m+=3)quarters.push(m);
+  const by=(cls,w,a,z)=>D.premises.reduce((t,p,i)=>p.cls===cls?t+group(A.gc,a,z,i,w):t,0);
+  const line=(cls,w)=>quarters.map(m=>by(cls,w,m,m+2)),name=m=>`Q${(+D.months[m].slice(5)+2)/3} ${D.months[m].slice(0,4)}`;
+  lineChart($("#c-policy"),{x:quarters,series:[{name:"Covered, policy hours",color:AMBER,values:line(2,0)},{name:"Covered, off hours",color:BLUE,values:line(2,1)},{name:"Exempt, policy hours",color:VIOLET,values:line(1,0)}],fmt:n0,marks:[{i:(at("2024-10")-q0)/3,text:"Policy starts"}],label:"Alarm call-outs per quarter, "+place(),xTick:m=>D.months[m].endsWith("-01")?D.months[m].slice(0,4):"",xName:name,height:290});
+  const B=PERIODS[1],N=PERIODS[0],R=[[2,0,"Covered, policy hours"],[2,1,"Covered, off hours"],[1,-1,"Exempt buildings"],[0,-1,"Homes, other sleeping risk"]].map(([c,w,t])=>[t,by(c,w,B.a,B.z),by(c,w,N.a,N.z)]);
+  R.push(["All buildings",R.reduce((t,r)=>t+r[1],0),R.reduce((t,r)=>t+r[2],0)]);
+  $("#c-effect").innerHTML=`<caption>Alarm call-outs a year, ${esc(place())}</caption><thead><tr><th scope="col">Group</th><th scope="col">Before</th><th scope="col">Latest</th><th scope="col">Change</th></tr></thead><tbody>${R.map((r,i)=>`<tr${i===4?' style="font-weight:600"':""}><th scope="row"${i===4?' style="font-weight:600"':""}>${r[0]}</th><td>${n0(r[1])}</td><td>${n0(r[2])}</td><td>${r[1]?sign(r[2]/r[1]-1,0):"n/a"}</td></tr>`).join("")}</tbody>`;
+}
+
+/* ---------- forecast ---------- */
+const STREAMS=D.forecast_metrics.map(m=>m.stream);
+function forecastView(){
+  const s=STREAMS[S.f],rows=D.forecast.filter(r=>r.stream===s&&r.month>="2021-01"),m=D.forecast_metrics[S.f],col=k=>rows.map(r=>r[k]);
+  $("#f-title").textContent=`${s}: actual and forecast`;
+  document.querySelectorAll("#f-btn button").forEach((b,i)=>b.setAttribute("aria-pressed",i===S.f));
+  lineChart($("#c-fc"),{x:col("month"),series:[{name:"Actual",color:INK,values:col("actual")},{name:"Prediction, held-out year",color:VIOLET,values:col("holdout")},{name:"Forecast",color:AMBER,values:col("forecast")}],band:{lo:col("low"),hi:col("high")},fmt:v=>v.toFixed(v<30?1:0),label:`Alarm call-outs per day, ${s}`,xTick:v=>v.endsWith("-01")?v.slice(0,4):"",xName:mname,height:310});
+  $("#c-out").innerHTML=`<thead><tr><th scope="col">Group</th><th scope="col">Next 12 months</th><th scope="col">Growth</th><th scope="col">MAPE</th></tr></thead><tbody>${D.outlook.map((o,i)=>{const f=D.forecast_metrics[i];return`<tr${i===S.f?' class="on"':""}><th scope="row">${esc(o.stream)}${f?`<br><small>${esc(f.selected)}</small>`:""}</th><td>${n0(o.next_12_months)}</td><td>${sign(o.growth)}</td><td>${f?Math.min(f.naive_mape,f.sarimax_mape).toFixed(1)+"%":""}</td></tr>`}).join("")}</tbody>`;
+}
+
+/* ---------- risk ---------- */
+function riskView(){
+  const el=$("#c-risk"),names=[...new Set(D.rules.map(r=>r.premises))].map(p=>({p,r:D.rules.filter(x=>x.premises===p)})).sort((a,b)=>Math.min(...b.r.map(x=>x.fire_share))-Math.min(...a.r.map(x=>x.fire_share))).reverse();
+  const W=Math.max(280,el.clientWidth),row=25,L=Math.min(190,W*.52),R=40,T=6,H=names.length*row+T+24,max=.25,X=v=>L+(W-L-R)*v/max;
+  let g=[0,.05,.1,.15,.2,.25].map(v=>`<line class="g" x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H-24}"/><text class="ax" x="${X(v)}" y="${H-6}" text-anchor="middle">${pct(v,0)}</text>`).join("");
+  g+=`<line x1="${X(D.accepted_share)}" x2="${X(D.accepted_share)}" y1="${T}" y2="${H-24}" stroke="${INK}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  g+=names.map((n,i)=>{const y=T+i*row+row/2;return`<text x="${L-10}" y="${y+4}" text-anchor="end">${esc(n.p)}</text>`+n.r.map(r=>r.window==="Policy hours"?`<circle cx="${X(r.fire_share)}" cy="${y}" r="5.5" fill="${BLUE}" stroke="#fff" stroke-width="1.5"/>`:`<rect x="${X(r.fire_share)-5}" y="${y-5}" width="10" height="10" fill="${VIOLET}" stroke="#fff" stroke-width="1.5" transform="rotate(45 ${X(r.fire_share)} ${y})"/>`).join("")+`<rect class="hit" data-i="${i}" x="0" y="${y-row/2}" width="${W}" height="${row}"/>`}).join("");
+  keepOpen(el,`<ul class="legend"><li><i class="sq" style="background:${BLUE};border-radius:50%"></i>07:00 to 20:30</li><li><i class="sq" style="background:${VIOLET};transform:rotate(45deg) scale(.85)"></i>20:30 to 07:00</li><li><i class="dash"></i>Limit, ${pct(D.accepted_share)}</li></ul><svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Predicted fire share by type of building">${g}</svg>`
+    +asTable(["Type of building and time","Predicted","Actual, test year"],D.rules.map(r=>[r.rule,pct(r.fire_share),pct(r.fire_share_actual)])));
+  const svg=el.querySelector("svg");svg.addEventListener("pointermove",e=>{const i=e.target.dataset?.i;i===undefined?hide():show(tipRows(names[i].p,names[i].r.map(r=>[r.window,pct(r.fire_share)+" predicted, "+pct(r.fire_share_actual)+" actual"])),e.clientX,e.clientY)});svg.addEventListener("pointerleave",hide);
+  barChart($("#c-imp"),D.importance.map(r=>({name:r.feature,value:r.importance,color:BLUE,tip:[["Loss of PR-AUC",r.importance.toFixed(3)]]})),{fmt:v=>Math.max(0,v).toFixed(3),label:"Feature importance",left:200});
+  $("#c-model").innerHTML=`<thead><tr><th scope="col">Model</th><th scope="col">ROC-AUC</th><th scope="col">PR-AUC</th><th scope="col">Brier</th></tr></thead><tbody>${D.classifier.map(m=>`<tr><th scope="row">${esc(m.model)}</th><td>${m.roc_auc.toFixed(3)}</td><td>${m.pr_auc.toFixed(3)}</td><td>${m.brier.toFixed(4)}</td></tr>`).join("")}</tbody>`;
+}
+
+/* ---------- plan ---------- */
+const pick=f=>new Set(D.rules.map((r,i)=>f(r)?i:-1).filter(i=>i>=0)), same=(a,b)=>a.size===b.size&&[...a].every(v=>b.has(v));
+const PRESETS=[["Recommended, 11 rules",pick(r=>r.recommended==="Yes")],["Best plan, 25% risk budget",pick(r=>r["in_25%"])],["Best plan, 50% risk budget",pick(r=>r["in_50%"])],["2024 daytime rule at all hours",pick(r=>r.action==="Call back first")],["No change",new Set()]];
+const sumRules=(set,k)=>[...set].reduce((t,i)=>t+D.rules[i][k],0);
+function planView(){
+  const f=sumRules(S.plan,"fires"),t=sumRules(S.plan,"turnouts_saved"),c=sumRules(S.plan,"callouts_avoided"),cost=sumRules(S.plan,"cost_avoided"),use=f/D.accepted_fires,bad=[...S.plan].filter(i=>!D.rules[i].eligible);
+  document.querySelectorAll("#l-btn button").forEach((b,i)=>b.setAttribute("aria-pressed",same(PRESETS[i][1],S.plan)));
+  $("#l-kpi").innerHTML=kpi("Engine turnouts saved",n0(t),`${pct(t/D.total_turnouts)} of alarm turnouts, ${n0(t/365)} a day`)+kpi("Fires affected",n0(f),"a lighter first response")+kpi("Turnouts saved per fire affected",f?(t/f).toFixed(1):"0","higher is better")+kpi("Call-outs avoided",n0(c),`£${(cost/1e6).toFixed(2)}m notional cost`);
+  $("#l-text").textContent=S.plan.size?`${S.plan.size} rules use ${pct(use,0)} of the yearly fires LFB accepted for the 2024 policy (${n0(f)} of ${n0(D.accepted_fires)}).`:"No rules selected. Choose a preset or tick a rule in the table.";
+  $("#l-meter").classList.toggle("over",use>1);$("#l-meter div").style.width=Math.min(100,use*100)+"%";
+  const w=[];if(use>1)w.push("This plan affects more fires than LFB has accepted so far.");if(bad.length)w.push(`${bad.length} selected ${bad.length>1?"rules break":"rule breaks"} the risk limit of ${pct(D.accepted_share)} or ${bad.length>1?"cover":"covers"} tall blocks of flats.`);
+  $("#l-warn").className="note"+(w.length?" warn":"");$("#l-warn").textContent=w.length?"Warning: "+w.join(" "):S.plan.size?"Every selected rule is within the risk limit.":"";
+  document.querySelectorAll("#plan input").forEach(e=>{const on=S.plan.has(+e.value);e.checked=on;e.closest("tr").classList.toggle("on",on)});
+  const el=$("#c-front"),W=Math.max(280,el.clientWidth),H=290,L=56,R=14,T=12,B=42,bl=PRESETS[3][1],bx=sumRules(bl,"fires"),by=sumRules(bl,"turnouts_saved"),xm=Math.max(400,f*1.08),ym=Math.max(12000,t*1.08),X=v=>L+(W-L-R)*v/xm,Y=v=>T+(H-T-B)*(1-v/ym);
+  let g=ticks(ym).map(v=>`<line class="g" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${n0(v)}</text>`).join("")+ticks(xm,4).map(v=>`<text class="ax" x="${X(v)}" y="${H-B+17}" text-anchor="middle">${n0(v)}</text>`).join("")+`<text class="ax" x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Fires affected a year</text>`;
+  let d="",p=null;for(const q of D.frontier){d+=p===null?`M${X(q.fires_affected)},${Y(q.turnouts_saved)}`:`L${X(q.fires_affected)},${Y(p)}L${X(q.fires_affected)},${Y(q.turnouts_saved)}`;p=q.turnouts_saved}
+  g+=`<path d="${d}" fill="none" stroke="${BLUE}" stroke-width="2.2"/><rect x="${X(bx)-5}" y="${Y(by)-5}" width="10" height="10" fill="${AMBER}" stroke="#fff" stroke-width="1.5"/><text x="${X(bx)+10}" y="${Y(by)+4}">2024 rule at all hours</text><circle cx="${X(f)}" cy="${Y(t)}" r="7" fill="${INK}" stroke="#fff" stroke-width="2"/><text x="${X(f)+(f>xm*.6?-12:12)}" y="${Y(t)+(f>xm*.6?-9:4)}" text-anchor="${f>xm*.6?"end":"start"}" font-weight="600">Your plan</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Your plan saves ${n0(t)} turnouts and affects ${n0(f)} fires">${g}</svg>`;
+}
+
+/* ---------- set-up ---------- */
+function controls(){
+  const opt=(v,t)=>`<option value="${v}">${esc(t)}</option>`,I=D.insights;
+  $("#f-b").innerHTML=opt(-1,"All of London")+D.boroughs.map((b,i)=>opt(i,b)).join("");
+  $("#f-c").innerHTML=opt(-1,"All classes")+CLASS_NAME.map((c,i)=>opt(i,c)).join("");
+  $("#f-p").innerHTML=PERIODS.map((p,i)=>opt(i,p.name)).join("");
+  $("#f-b").onchange=e=>{S.b=+e.target.value;filtered()};$("#f-c").onchange=e=>{S.c=+e.target.value;filtered()};$("#f-p").onchange=e=>{S.p=+e.target.value;filtered()};
+  $("#reset").onclick=()=>{S.b=S.c=-1;S.p=0;filtered()};
+  $("#c-map").innerHTML=D.boroughs.map((b,i)=>({b,i,t:TILE[b]})).sort((a,c)=>a.t[1]-c.t[1]||a.t[0]-c.t[0]).map(({b,i,t})=>`<button type="button" data-b="${i}" style="grid-column:${t[0]+1};grid-row:${t[1]+1}">${t[2]}<small></small></button>`).join("");
+  $("#c-map").onclick=e=>{const b=e.target.closest("button");if(b){S.b=S.b===+b.dataset.b?-1:+b.dataset.b;filtered()}};
+  $("#c-map").onpointermove=e=>{const b=e.target.closest("button");b?show(tipRows(D.boroughs[b.dataset.b],[["Automatic false alarms",b.dataset.v]]),e.clientX,e.clientY):hide()};$("#c-map").onpointerleave=hide;
+  $("#f-btn").innerHTML=STREAMS.map(s=>`<button type="button">${esc(s)}</button>`).join("");
+  document.querySelectorAll("#f-btn button").forEach((b,i)=>b.onclick=()=>{S.f=i;forecastView()});
+  $("#l-btn").innerHTML=PRESETS.map(p=>`<button type="button">${esc(p[0])}</button>`).join("");
+  document.querySelectorAll("#l-btn button").forEach((b,i)=>b.onclick=()=>{S.plan=new Set(PRESETS[i][1]);planView()});
+  const order=D.rules.map((r,i)=>i).sort((a,b)=>D.rules[b].eligible-D.rules[a].eligible||D.rules[b].turnouts_saved-D.rules[a].turnouts_saved);
+  const ruleTable=ids=>`<thead><tr><th scope="col">Building and time</th><th scope="col" class="l">First response</th><th scope="col">Fire share</th><th scope="col">Fires a year</th><th scope="col">Turnouts saved</th></tr></thead><tbody>${ids.map(i=>{const r=D.rules[i],time=r.window==="Policy hours"?"07:00 to 20:30":"20:30 to 07:00",why=r.eligible?"":/4-9|10\+/.test(r.premises)?"Not eligible: tall block":"Not eligible: over the limit";return`<tr><td><label class="pick" for="r${i}"><input type="checkbox" id="r${i}" value="${i}"><span>${esc(r.premises)}, ${time}${why?`<br><small>${why}</small>`:""}</span></label></td><td class="l">${r.action}</td><td>${pct(r.fire_share)}</td><td>${n0(r.fires)}</td><td>${n0(r.turnouts_saved)}</td></tr>`}).join("")}</tbody>`;
+  const no=order.filter(i=>!D.rules[i].eligible);$("#c-rules").innerHTML=ruleTable(order.filter(i=>D.rules[i].eligible));$("#c-rules2").innerHTML=ruleTable(no);$("#more summary").textContent=`Show the ${no.length} rules that are not eligible`;
+  $("#plan").onchange=e=>{const i=+e.target.value;e.target.checked?S.plan.add(i):S.plan.delete(i);planView()};
+  $("#c-sens").innerHTML=`<thead><tr><th scope="col">Scenario</th><th scope="col">Turnouts saved</th><th scope="col">Fires affected</th></tr></thead><tbody>${D.sensitivity.map(s=>`<tr><th scope="row">${esc(s.plan)}</th><td>${n0(s.turnouts_saved)}</td><td>${n0(s.fires_affected)}</td></tr>`).join("")}</tbody>`;
+  const text=(id,i)=>$(id).textContent=I[i].finding+" "+I[i].implication;
+  text("#t-w",0);text("#t-p",1);$("#t-where").textContent=I[2].implication;text("#t-f",3);text("#t-r",4);text("#t-l",5);
+  $("#r-note").textContent=`The dashed line is the ${pct(D.accepted_share)} fire share of the commercial alarms LFB stopped attending in 2024, measured in the same way. Covered buildings appear only for the night.`;
+  const rec=PRESETS[0][1],a=total(A.inc,PERIODS[0].a,PERIODS[0].z,AFA),all=D.outcomes.reduce((t,_,o)=>t+total(A.inc,PERIODS[0].a,PERIODS[0].z,o),0);
+  $("#answer").textContent=`${pct(a/all,0)} of last year's ${n0(all)} incidents were automatic alarms without a fire. ${rec.size} new response rules would save about ${n0(sumRules(rec,"turnouts_saved"))} engine turnouts a year.`;
+  S.plan=new Set(rec);
+}
+function filtered(){$("#f-b").value=S.b;$("#f-c").value=S.c;$("#f-p").value=S.p;workload();policyView()}
+function all(){filtered();forecastView();riskView();planView()}
+try{controls();all();let w=innerWidth,t;addEventListener("resize",()=>{if(innerWidth!==w){w=innerWidth;clearTimeout(t);t=setTimeout(all,120)}})}
+catch(e){console.error(e);$("#error").innerHTML='<p class="err">The dashboard could not load its data. Download the file again from the repository or open the notebook for the same figures.</p>'}
+</script>
+</body>
+</html>
