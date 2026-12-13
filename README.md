@@ -48,7 +48,7 @@ Contains public sector information licensed under the Open Government Licence v2
 |---|---|---|
 | Workload | How much work do automatic false alarms cause? | KQ1 |
 | 2024 policy | What did the October 2024 policy change? | KQ1 |
-| Forecast and fire risk | How many alarm call-outs should the Brigade expect next year? Which alarms are likely to be a real fire? | KQ2a, KQ2b |
+| Forecast and risk | How many alarm call-outs should the Brigade expect next year? Which alarms are likely to be a real fire? | KQ2a, KQ2b |
 | Response plan | Which buildings should get a lighter first response next? | KQ3 |
 
 ## Repository structure
