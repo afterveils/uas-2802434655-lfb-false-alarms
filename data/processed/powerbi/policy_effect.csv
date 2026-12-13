@@ -1,0 +1,7 @@
+policy_class,window,before,latest,change,change_%
+Covered,Off hours,4516,4240,-276,-6.1116
+Covered,Policy hours,10648,3735,-6913,-64.923
+Exempt,Off hours,837,773,-64,-7.6464
+Exempt,Policy hours,3049,2943,-106,-3.4765
+Sleeping risk,Off hours,10423,11968,1545,14.823
+Sleeping risk,Policy hours,23110,26517,3407,14.7425

@@ -1,0 +1,7 @@
+plan,rules,fires_affected,turnouts_saved,share_of_alarm_turnouts,callouts_avoided,cost_avoided_gbp,turnouts_per_fire
+Blanket: daytime rule at all hours,9,185.9168,3188.8065,0.0296,2674.0331,1326399.6408,17.1518
+"Optimised, same fires as the blanket plan",7,185.8531,7325.7879,0.0681,564.2254,280413.895,39.4171
+"Optimised, budget 25%",4,128.5272,5252.2392,0.0488,452.7876,225422.6277,40.8648
+"Optimised, budget 50%",8,257.4753,9409.3187,0.0875,1487.2695,740124.1598,36.5446
+"Optimised, budget 75%",11,321.2596,11067.1361,0.1029,1902.4424,945131.7183,34.4492
+"Optimised, budget 100%",11,321.2596,11067.1361,0.1029,1902.4424,945131.7183,34.4492

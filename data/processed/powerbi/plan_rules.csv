@@ -1,0 +1,35 @@
+rule,premises,window,action,fires,turnouts_saved,callouts_avoided,budget
+"Offices & public buildings, off hours",Offices & public buildings,Off hours,Call back first,12.5785,565.2038,452.7876,25%
+"Sheltered housing, policy hours",Sheltered housing,Policy hours,One engine first,74.2752,2947.6269,0.0,25%
+"Sheltered housing, off hours",Sheltered housing,Off hours,One engine first,25.5986,1107.0899,0.0,25%
+"Care & retirement homes, off hours",Care & retirement homes,Off hours,One engine first,16.075,632.3187,0.0,25%
+"Offices & public buildings, off hours",Offices & public buildings,Off hours,Call back first,12.5785,565.2038,452.7876,50%
+"Shops & retail, off hours",Shops & retail,Off hours,Call back first,41.6233,1122.0792,957.7969,50%
+"Clinics & surgeries, off hours",Clinics & surgeries,Off hours,Call back first,2.7773,98.0185,76.685,50%
+"Sheltered housing, policy hours",Sheltered housing,Policy hours,One engine first,74.2752,2947.6269,0.0,50%
+"Sheltered housing, off hours",Sheltered housing,Off hours,One engine first,25.5986,1107.0899,0.0,50%
+"Care & retirement homes, policy hours",Care & retirement homes,Policy hours,One engine first,51.5935,1937.4073,0.0,50%
+"Care & retirement homes, off hours",Care & retirement homes,Off hours,One engine first,16.075,632.3187,0.0,50%
+"Hotels, hostels & halls, off hours","Hotels, hostels & halls",Off hours,One engine first,32.9539,999.5744,0.0,50%
+"Offices & public buildings, off hours",Offices & public buildings,Off hours,Call back first,12.5785,565.2038,452.7876,75%
+"Shops & retail, off hours",Shops & retail,Off hours,Call back first,41.6233,1122.0792,957.7969,75%
+"Leisure, culture & worship, off hours","Leisure, culture & worship",Off hours,Call back first,14.75,446.605,380.42,75%
+"Clinics & surgeries, off hours",Clinics & surgeries,Off hours,Call back first,2.7773,98.0185,76.685,75%
+"Colleges & research, off hours",Colleges & research,Off hours,Call back first,2.955,38.1228,34.7529,75%
+"Sheltered housing, policy hours",Sheltered housing,Policy hours,One engine first,74.2752,2947.6269,0.0,75%
+"Sheltered housing, off hours",Sheltered housing,Off hours,One engine first,25.5986,1107.0899,0.0,75%
+"Care & retirement homes, policy hours",Care & retirement homes,Policy hours,One engine first,51.5935,1937.4073,0.0,75%
+"Care & retirement homes, off hours",Care & retirement homes,Off hours,One engine first,16.075,632.3187,0.0,75%
+"Hotels, hostels & halls, policy hours","Hotels, hostels & halls",Policy hours,One engine first,46.0793,1173.0895,0.0,75%
+"Hotels, hostels & halls, off hours","Hotels, hostels & halls",Off hours,One engine first,32.9539,999.5744,0.0,75%
+"Offices & public buildings, off hours",Offices & public buildings,Off hours,Call back first,12.5785,565.2038,452.7876,100%
+"Shops & retail, off hours",Shops & retail,Off hours,Call back first,41.6233,1122.0792,957.7969,100%
+"Leisure, culture & worship, off hours","Leisure, culture & worship",Off hours,Call back first,14.75,446.605,380.42,100%
+"Clinics & surgeries, off hours",Clinics & surgeries,Off hours,Call back first,2.7773,98.0185,76.685,100%
+"Colleges & research, off hours",Colleges & research,Off hours,Call back first,2.955,38.1228,34.7529,100%
+"Sheltered housing, policy hours",Sheltered housing,Policy hours,One engine first,74.2752,2947.6269,0.0,100%
+"Sheltered housing, off hours",Sheltered housing,Off hours,One engine first,25.5986,1107.0899,0.0,100%
+"Care & retirement homes, policy hours",Care & retirement homes,Policy hours,One engine first,51.5935,1937.4073,0.0,100%
+"Care & retirement homes, off hours",Care & retirement homes,Off hours,One engine first,16.075,632.3187,0.0,100%
+"Hotels, hostels & halls, policy hours","Hotels, hostels & halls",Policy hours,One engine first,46.0793,1173.0895,0.0,100%
+"Hotels, hostels & halls, off hours","Hotels, hostels & halls",Off hours,One engine first,32.9539,999.5744,0.0,100%

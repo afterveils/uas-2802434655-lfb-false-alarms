@@ -1,0 +1,12 @@
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+python-calamine==0.10.0
+requests==2.34.2
+scikit-learn==1.10.0
+statsmodels==0.15.0
+matplotlib==3.11.2
+PuLP==3.3.2
+ipython==9.19.1
+ipykernel==7.4.0
+nbconvert==7.18.0

@@ -1,0 +1,26 @@
+premises,window,action,callouts,turnouts_now,fire_share,fire_share_actual,fires,turnouts_saved,callouts_avoided,cost_avoided,eligible,turnouts_per_fire,in_25%,in_50%,in_75%,in_100%,rule,recommended
+Offices & public buildings,Off hours,Call back first,725,905.0,0.0199,0.0332,12.5785,565.2038,452.7876,225422.6277,True,44.9343,True,True,True,True,"Offices & public buildings, off hours",Yes
+Shops & retail,Off hours,Call back first,1236,1448.0,0.0385,0.038,41.6233,1122.0792,957.7969,476813.9335,True,26.958,False,True,True,True,"Shops & retail, off hours",Yes
+Restaurants & pubs,Off hours,Call back first,616,771.0,0.0943,0.0907,51.9512,426.6002,340.8375,168145.2312,False,8.2116,False,False,False,False,"Restaurants & pubs, off hours",No
+Industry & storage,Off hours,Call back first,443,473.0,0.0578,0.0587,21.6837,392.8484,367.932,180956.1044,False,18.1172,False,False,False,False,"Industry & storage, off hours",No
+"Leisure, culture & worship",Off hours,Call back first,661,776.0,0.027,0.0384,14.75,446.605,380.42,187903.8899,True,30.2783,False,False,True,True,"Leisure, culture & worship, off hours",Yes
+Clinics & surgeries,Off hours,Call back first,133,170.0,0.0275,0.0396,2.7773,98.0185,76.685,37887.5987,True,35.2932,False,True,True,True,"Clinics & surgeries, off hours",Yes
+Colleges & research,Off hours,Call back first,165,181.0,0.0198,0.0268,2.955,38.1228,34.7529,17103.6686,True,12.901,False,False,True,True,"Colleges & research, off hours",Yes
+Transport & car parks,Off hours,Call back first,212,359.0,0.1121,0.1327,23.6451,69.752,41.1906,21343.3255,False,2.95,False,False,False,False,"Transport & car parks, off hours",No
+Other non-residential,Off hours,Call back first,49,67.0,0.225,0.2742,13.9527,29.5766,21.6306,10823.2613,False,2.1198,False,False,False,False,"Other non-residential, off hours",No
+Sheltered housing,Policy hours,One engine first,3539,6831.0,0.0227,0.0192,74.2752,2947.6269,0.0,0.0,True,39.6852,True,True,True,True,"Sheltered housing, policy hours",Yes
+Sheltered housing,Off hours,One engine first,1222,2441.0,0.0224,0.0251,25.5986,1107.0899,0.0,0.0,True,43.2481,True,True,True,True,"Sheltered housing, off hours",Yes
+Care & retirement homes,Policy hours,One engine first,2423,4608.0,0.0236,0.019,51.5935,1937.4073,0.0,0.0,True,37.5514,False,True,True,True,"Care & retirement homes, policy hours",Yes
+Care & retirement homes,Off hours,One engine first,739,1463.0,0.024,0.035,16.075,632.3187,0.0,0.0,True,39.3354,True,True,True,True,"Care & retirement homes, off hours",Yes
+"Hotels, hostels & halls",Policy hours,One engine first,1266,2572.0,0.0396,0.0393,46.0793,1173.0895,0.0,0.0,True,25.458,False,False,True,True,"Hotels, hostels & halls, policy hours",Yes
+"Hotels, hostels & halls",Off hours,One engine first,942,2086.0,0.038,0.0454,32.9539,999.5744,0.0,0.0,True,30.3325,False,True,True,True,"Hotels, hostels & halls, off hours",Yes
+"Flats, low-rise & converted",Policy hours,One engine first,7097,13806.0,0.1271,0.1145,939.4237,6148.607,0.0,0.0,False,6.5451,False,False,False,False,"Flats, low-rise & converted, policy hours",No
+"Flats, low-rise & converted",Off hours,One engine first,3385,6771.0,0.1152,0.1029,400.3862,3091.3357,0.0,0.0,False,7.7209,False,False,False,False,"Flats, low-rise & converted, off hours",No
+"Flats, 4-9 storeys",Policy hours,One engine first,6276,17454.0,0.0948,0.0815,570.7833,9745.5847,0.0,0.0,False,17.0741,False,False,False,False,"Flats, 4-9 storeys, policy hours",No
+"Flats, 4-9 storeys",Off hours,One engine first,2949,8467.0,0.0842,0.0746,233.1529,4679.5839,0.0,0.0,False,20.0709,False,False,False,False,"Flats, 4-9 storeys, off hours",No
+"Flats, 10+ storeys",Policy hours,One engine first,1600,6348.0,0.0966,0.0645,138.6598,3989.7817,0.0,0.0,False,28.7739,False,False,False,False,"Flats, 10+ storeys, policy hours",No
+"Flats, 10+ storeys",Off hours,One engine first,847,3602.0,0.0892,0.0591,69.128,2378.1143,0.0,0.0,False,34.4016,False,False,False,False,"Flats, 10+ storeys, off hours",No
+Shared houses (HMO),Policy hours,One engine first,702,1330.0,0.115,0.1147,86.4572,592.9318,0.0,0.0,False,6.8581,False,False,False,False,"Shared houses (HMO), policy hours",No
+Shared houses (HMO),Off hours,One engine first,588,1126.0,0.1068,0.0899,63.2355,499.255,0.0,0.0,False,7.8952,False,False,False,False,"Shared houses (HMO), off hours",No
+Houses & other dwellings,Policy hours,One engine first,3614,6505.0,0.1892,0.2124,757.6088,2535.6617,0.0,0.0,False,3.3469,False,False,False,False,"Houses & other dwellings, policy hours",No
+Houses & other dwellings,Off hours,One engine first,1296,2443.0,0.1927,0.2106,290.3058,1065.574,0.0,0.0,False,3.6705,False,False,False,False,"Houses & other dwellings, off hours",No

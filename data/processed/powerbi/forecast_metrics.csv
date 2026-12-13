@@ -1,0 +1,5 @@
+stream,naive_mape,sarimax_mape,naive_rmse,sarimax_rmse,selected,order
+Sleeping-risk buildings,8.7247,4.2174,10.8717,5.1299,SARIMAX,"(1, 0, 0)x(0, 1, 1, 12)"
+Exempt buildings,7.7407,6.2486,0.9329,0.778,SARIMAX,"(1, 0, 0)x(0, 1, 1, 12)"
+"Covered, policy hours",9.6379,7.3861,1.1543,0.9942,SARIMAX,"(1, 0, 0)x(0, 1, 1, 12)"
+"Covered, off hours",8.0397,9.5777,1.1803,1.3836,Seasonal naive,"(1, 0, 0)x(0, 1, 1, 12)"

@@ -1,0 +1,9 @@
+feature,importance
+Building type,0.1669
+Station area,0.0532
+Hour of day,0.0229
+Earlier alarms at the address,0.021
+Borough,0.0061
+Month,0.0039
+Premises group,0.0019
+Weekend,-0.0004

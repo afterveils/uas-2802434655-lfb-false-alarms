@@ -1,0 +1,7 @@
+plan,rules,fires_affected,turnouts_saved,share_of_alarm_turnouts,callouts_avoided,cost_avoided_gbp,turnouts_per_fire,same_rules_as_recommended
+Base case,11,321.2596,11067.1361,0.1029,1902.4424,945131.7183,34.4492,11
+Call back first works half as well at night,11,321.2596,9932.1214,0.0923,951.2212,472565.8592,30.9162,11
+Half of the single-engine alarms still need a second engine,11,321.2596,6668.5827,0.062,1902.4424,945131.7183,20.7576,11
+No growth in alarms,11,306.3171,10534.0294,0.0979,1902.4424,945131.7183,34.3893,11
+Stricter limit: half of the accepted fire share,7,197.8258,7674.3744,0.0713,867.9604,430430.1862,38.7936,7
+Fire shares observed in the latest year instead of predicted,11,332.6437,11067.1361,0.1029,1902.4424,945131.7183,33.2702,11

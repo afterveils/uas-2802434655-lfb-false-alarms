@@ -1,0 +1,22 @@
+premises_id,premises,policy_class
+1,Sheltered housing,Sleeping risk
+2,Care & retirement homes,Sleeping risk
+3,"Hotels, hostels & halls",Sleeping risk
+4,"Flats, low-rise & converted",Sleeping risk
+5,"Flats, 4-9 storeys",Sleeping risk
+6,"Flats, 10+ storeys",Sleeping risk
+7,Shared houses (HMO),Sleeping risk
+8,Houses & other dwellings,Sleeping risk
+9,Schools & nurseries,Exempt
+10,Hospitals,Exempt
+11,Prisons & police,Exempt
+12,Offices & public buildings,Covered
+13,Shops & retail,Covered
+14,Restaurants & pubs,Covered
+15,Industry & storage,Covered
+16,"Leisure, culture & worship",Covered
+17,Clinics & surgeries,Covered
+18,Colleges & research,Covered
+19,Transport & car parks,Covered
+20,Other non-residential,Covered
+21,"Outdoor, vehicles & unknown",Out of scope
