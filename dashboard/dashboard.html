@@ -302,7 +302,7 @@ function forecastView(){
   $("#f-title").textContent=`${s}: actual and forecast`;
   document.querySelectorAll("#f-btn button").forEach((b,i)=>b.setAttribute("aria-pressed",i===S.f));
   lineChart($("#c-fc"),{x:col("month"),series:[{name:"Actual",color:INK,values:col("actual")},{name:"Prediction, held-out year",color:VIOLET,values:col("holdout")},{name:"Forecast",color:AMBER,values:col("forecast")}],band:{lo:col("low"),hi:col("high")},fmt:v=>v.toFixed(v<30?1:0),label:`Alarm call-outs per day, ${s}`,xTick:v=>v.endsWith("-01")?v.slice(0,4):"",xName:mname,height:310});
-  $("#c-out").innerHTML=`<thead><tr><th scope="col">Group</th><th scope="col">Next 12 months</th><th scope="col">Growth</th><th scope="col">MAPE</th></tr></thead><tbody>${D.outlook.map((o,i)=>{const f=D.forecast_metrics[i];return`<tr${i===S.f?' class="on"':""}><th scope="row">${esc(o.stream)}${f?`<br><small>${esc(f.selected)}</small>`:""}</th><td>${n0(o.next_12_months)}</td><td>${sign(o.growth)}</td><td>${f?Math.min(f.naive_mape,f.sarimax_mape).toFixed(1)+"%":""}</td></tr>`}).join("")}</tbody>`;
+  $("#c-out").innerHTML=`<thead><tr><th scope="col">Group</th><th scope="col">Next 12 months</th><th scope="col">Growth</th><th scope="col">MAPE</th></tr></thead><tbody>${D.outlook.map((o,i)=>{const f=D.forecast_metrics[i];return`<tr${i===S.f?' class="on"':""}><th scope="row">${esc(o.stream)}${f?`<br><small>${esc(f.selected)}</small>`:""}</th><td>${n0(o.next_12_months)}</td><td>${sign(o.next_12_months/o.latest_12_months-1)}</td><td>${f?Math.min(f.naive_mape,f.sarimax_mape).toFixed(1)+"%":""}</td></tr>`}).join("")}</tbody>`;
 }
 
 /* ---------- risk ---------- */
@@ -316,7 +316,7 @@ function riskView(){
     +asTable(["Type of building and time","Predicted","Actual, test year"],D.rules.map(r=>[r.rule,pct(r.fire_share),pct(r.fire_share_actual)])));
   const svg=el.querySelector("svg");svg.addEventListener("pointermove",e=>{const i=e.target.dataset?.i;i===undefined?hide():show(tipRows(names[i].p,names[i].r.map(r=>[r.window,pct(r.fire_share)+" predicted, "+pct(r.fire_share_actual)+" actual"])),e.clientX,e.clientY)});svg.addEventListener("pointerleave",hide);
   barChart($("#c-imp"),D.importance.map(r=>({name:r.feature,value:r.importance,color:BLUE,tip:[["Loss of PR-AUC",r.importance.toFixed(3)]]})),{fmt:v=>Math.max(0,v).toFixed(3),label:"Feature importance",left:200});
-  $("#c-model").innerHTML=`<thead><tr><th scope="col">Model</th><th scope="col">ROC-AUC</th><th scope="col">PR-AUC</th><th scope="col">Brier</th></tr></thead><tbody>${D.classifier.map(m=>`<tr><th scope="row">${esc(m.model)}</th><td>${m.roc_auc.toFixed(3)}</td><td>${m.pr_auc.toFixed(3)}</td><td>${m.brier.toFixed(4)}</td></tr>`).join("")}</tbody>`;
+  $("#c-model").innerHTML=`<thead><tr><th scope="col">Model</th><th scope="col">ROC-AUC</th><th scope="col">PR-AUC</th><th scope="col">Brier</th></tr></thead><tbody>${D.classifier.map(m=>`<tr><th scope="row">${esc(m.model)}</th><td>${(m.roc_auc+1e-9).toFixed(3)}</td><td>${(m.pr_auc+1e-9).toFixed(3)}</td><td>${m.brier.toFixed(4)}</td></tr>`).join("")}</tbody>`;
 }
 
 /* ---------- plan ---------- */
