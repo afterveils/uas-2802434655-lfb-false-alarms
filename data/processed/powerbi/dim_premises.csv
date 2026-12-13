@@ -1,22 +1,22 @@
-premises_id,premises,policy_class
-1,Sheltered housing,Sleeping risk
-2,Care & retirement homes,Sleeping risk
-3,"Hotels, hostels & halls",Sleeping risk
-4,"Flats, low-rise & converted",Sleeping risk
-5,"Flats, 4-9 storeys",Sleeping risk
-6,"Flats, 10+ storeys",Sleeping risk
-7,Shared houses (HMO),Sleeping risk
-8,Houses & other dwellings,Sleeping risk
-9,Schools & nurseries,Exempt
-10,Hospitals,Exempt
-11,Prisons & police,Exempt
-12,Offices & public buildings,Covered
-13,Shops & retail,Covered
-14,Restaurants & pubs,Covered
-15,Industry & storage,Covered
-16,"Leisure, culture & worship",Covered
-17,Clinics & surgeries,Covered
-18,Colleges & research,Covered
-19,Transport & car parks,Covered
-20,Other non-residential,Covered
-21,"Outdoor, vehicles & unknown",Out of scope
+premises_id,premises,policy_class,class_name
+1,Sheltered housing,Sleeping risk,Homes and other sleeping risk
+2,Care & retirement homes,Sleeping risk,Homes and other sleeping risk
+3,"Hotels, hostels & halls",Sleeping risk,Homes and other sleeping risk
+4,"Flats, low-rise & converted",Sleeping risk,Homes and other sleeping risk
+5,"Flats, 4-9 storeys",Sleeping risk,Homes and other sleeping risk
+6,"Flats, 10+ storeys",Sleeping risk,Homes and other sleeping risk
+7,Shared houses (HMO),Sleeping risk,Homes and other sleeping risk
+8,Houses & other dwellings,Sleeping risk,Homes and other sleeping risk
+9,Schools & nurseries,Exempt,Exempt buildings
+10,Hospitals,Exempt,Exempt buildings
+11,Prisons & police,Exempt,Exempt buildings
+12,Offices & public buildings,Covered,Covered by the 2024 policy
+13,Shops & retail,Covered,Covered by the 2024 policy
+14,Restaurants & pubs,Covered,Covered by the 2024 policy
+15,Industry & storage,Covered,Covered by the 2024 policy
+16,"Leisure, culture & worship",Covered,Covered by the 2024 policy
+17,Clinics & surgeries,Covered,Covered by the 2024 policy
+18,Colleges & research,Covered,Covered by the 2024 policy
+19,Transport & car parks,Covered,Covered by the 2024 policy
+20,Other non-residential,Covered,Covered by the 2024 policy
+21,"Outdoor, vehicles & unknown",Out of scope,"Outdoor, vehicles, unknown"

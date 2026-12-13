@@ -1,107 +1,107 @@
-month,days_with_data,year,month_no,month_name,period
-2018-01-01,31,2018,1,Jan,Other
-2018-02-01,28,2018,2,Feb,Other
-2018-03-01,31,2018,3,Mar,Other
-2018-04-01,30,2018,4,Apr,Other
-2018-05-01,31,2018,5,May,Other
-2018-06-01,30,2018,6,Jun,Other
-2018-07-01,31,2018,7,Jul,Other
-2018-08-01,31,2018,8,Aug,Other
-2018-09-01,30,2018,9,Sep,Other
-2018-10-01,31,2018,10,Oct,Other
-2018-11-01,30,2018,11,Nov,Other
-2018-12-01,31,2018,12,Dec,Other
-2019-01-01,31,2019,1,Jan,Other
-2019-02-01,28,2019,2,Feb,Other
-2019-03-01,31,2019,3,Mar,Other
-2019-04-01,30,2019,4,Apr,Other
-2019-05-01,31,2019,5,May,Other
-2019-06-01,30,2019,6,Jun,Other
-2019-07-01,31,2019,7,Jul,Other
-2019-08-01,31,2019,8,Aug,Other
-2019-09-01,30,2019,9,Sep,Other
-2019-10-01,31,2019,10,Oct,Other
-2019-11-01,30,2019,11,Nov,Other
-2019-12-01,31,2019,12,Dec,Other
-2020-01-01,31,2020,1,Jan,Other
-2020-02-01,29,2020,2,Feb,Other
-2020-03-01,31,2020,3,Mar,Other
-2020-04-01,30,2020,4,Apr,Other
-2020-05-01,31,2020,5,May,Other
-2020-06-01,30,2020,6,Jun,Other
-2020-07-01,31,2020,7,Jul,Other
-2020-08-01,31,2020,8,Aug,Other
-2020-09-01,30,2020,9,Sep,Other
-2020-10-01,31,2020,10,Oct,Other
-2020-11-01,30,2020,11,Nov,Other
-2020-12-01,31,2020,12,Dec,Other
-2021-01-01,31,2021,1,Jan,Other
-2021-02-01,28,2021,2,Feb,Other
-2021-03-01,31,2021,3,Mar,Other
-2021-04-01,30,2021,4,Apr,Other
-2021-05-01,31,2021,5,May,Other
-2021-06-01,30,2021,6,Jun,Other
-2021-07-01,31,2021,7,Jul,Other
-2021-08-01,31,2021,8,Aug,Other
-2021-09-01,30,2021,9,Sep,Other
-2021-10-01,31,2021,10,Oct,Other
-2021-11-01,30,2021,11,Nov,Other
-2021-12-01,31,2021,12,Dec,Other
-2022-01-01,31,2022,1,Jan,Other
-2022-02-01,28,2022,2,Feb,Other
-2022-03-01,31,2022,3,Mar,Other
-2022-04-01,30,2022,4,Apr,Other
-2022-05-01,31,2022,5,May,Other
-2022-06-01,30,2022,6,Jun,Other
-2022-07-01,31,2022,7,Jul,Other
-2022-08-01,31,2022,8,Aug,Other
-2022-09-01,30,2022,9,Sep,Other
-2022-10-01,31,2022,10,Oct,Other
-2022-11-01,30,2022,11,Nov,Other
-2022-12-01,31,2022,12,Dec,Other
-2023-01-01,31,2023,1,Jan,Other
-2023-02-01,28,2023,2,Feb,Other
-2023-03-01,31,2023,3,Mar,Other
-2023-04-01,30,2023,4,Apr,Other
-2023-05-01,31,2023,5,May,Other
-2023-06-01,30,2023,6,Jun,Other
-2023-07-01,31,2023,7,Jul,Other
-2023-08-01,31,2023,8,Aug,Other
-2023-09-01,30,2023,9,Sep,Other
-2023-10-01,31,2023,10,Oct,Before policy
-2023-11-01,30,2023,11,Nov,Before policy
-2023-12-01,30,2023,12,Dec,Before policy
-2024-01-01,31,2024,1,Jan,Before policy
-2024-02-01,29,2024,2,Feb,Before policy
-2024-03-01,31,2024,3,Mar,Before policy
-2024-04-01,30,2024,4,Apr,Before policy
-2024-05-01,31,2024,5,May,Before policy
-2024-06-01,30,2024,6,Jun,Before policy
-2024-07-01,31,2024,7,Jul,Before policy
-2024-08-01,31,2024,8,Aug,Before policy
-2024-09-01,30,2024,9,Sep,Before policy
-2024-10-01,31,2024,10,Oct,Other
-2024-11-01,30,2024,11,Nov,Other
-2024-12-01,31,2024,12,Dec,Other
-2025-01-01,31,2025,1,Jan,Other
-2025-02-01,28,2025,2,Feb,Other
-2025-03-01,31,2025,3,Mar,Other
-2025-04-01,30,2025,4,Apr,Other
-2025-05-01,31,2025,5,May,Other
-2025-06-01,30,2025,6,Jun,Other
-2025-07-01,31,2025,7,Jul,Other
-2025-08-01,31,2025,8,Aug,Other
-2025-09-01,30,2025,9,Sep,Other
-2025-10-01,31,2025,10,Oct,Other
-2025-11-01,30,2025,11,Nov,Latest year
-2025-12-01,31,2025,12,Dec,Latest year
-2026-01-01,31,2026,1,Jan,Latest year
-2026-02-01,28,2026,2,Feb,Latest year
-2026-03-01,31,2026,3,Mar,Latest year
-2026-04-01,30,2026,4,Apr,Latest year
-2026-05-01,31,2026,5,May,Latest year
-2026-06-01,30,2026,6,Jun,Latest year
-2026-07-01,31,2026,7,Jul,Latest year
-2026-08-01,31,2026,8,Aug,Latest year
-2026-09-01,30,2026,9,Sep,Latest year
-2026-10-01,30,2026,10,Oct,Latest year
+month,days_with_data,year,month_no,month_name,period,quarter
+2018-01-01,31,2018,1,Jan,Other months,2018-01-01
+2018-02-01,28,2018,2,Feb,Other months,2018-01-01
+2018-03-01,31,2018,3,Mar,Other months,2018-01-01
+2018-04-01,30,2018,4,Apr,Other months,2018-04-01
+2018-05-01,31,2018,5,May,Other months,2018-04-01
+2018-06-01,30,2018,6,Jun,Other months,2018-04-01
+2018-07-01,31,2018,7,Jul,Other months,2018-07-01
+2018-08-01,31,2018,8,Aug,Other months,2018-07-01
+2018-09-01,30,2018,9,Sep,Other months,2018-07-01
+2018-10-01,31,2018,10,Oct,Other months,2018-10-01
+2018-11-01,30,2018,11,Nov,Other months,2018-10-01
+2018-12-01,31,2018,12,Dec,Other months,2018-10-01
+2019-01-01,31,2019,1,Jan,Other months,2019-01-01
+2019-02-01,28,2019,2,Feb,Other months,2019-01-01
+2019-03-01,31,2019,3,Mar,Other months,2019-01-01
+2019-04-01,30,2019,4,Apr,Other months,2019-04-01
+2019-05-01,31,2019,5,May,Other months,2019-04-01
+2019-06-01,30,2019,6,Jun,Other months,2019-04-01
+2019-07-01,31,2019,7,Jul,Other months,2019-07-01
+2019-08-01,31,2019,8,Aug,Other months,2019-07-01
+2019-09-01,30,2019,9,Sep,Other months,2019-07-01
+2019-10-01,31,2019,10,Oct,Other months,2019-10-01
+2019-11-01,30,2019,11,Nov,Other months,2019-10-01
+2019-12-01,31,2019,12,Dec,Other months,2019-10-01
+2020-01-01,31,2020,1,Jan,Other months,2020-01-01
+2020-02-01,29,2020,2,Feb,Other months,2020-01-01
+2020-03-01,31,2020,3,Mar,Other months,2020-01-01
+2020-04-01,30,2020,4,Apr,Other months,2020-04-01
+2020-05-01,31,2020,5,May,Other months,2020-04-01
+2020-06-01,30,2020,6,Jun,Other months,2020-04-01
+2020-07-01,31,2020,7,Jul,Other months,2020-07-01
+2020-08-01,31,2020,8,Aug,Other months,2020-07-01
+2020-09-01,30,2020,9,Sep,Other months,2020-07-01
+2020-10-01,31,2020,10,Oct,Other months,2020-10-01
+2020-11-01,30,2020,11,Nov,Other months,2020-10-01
+2020-12-01,31,2020,12,Dec,Other months,2020-10-01
+2021-01-01,31,2021,1,Jan,Other months,2021-01-01
+2021-02-01,28,2021,2,Feb,Other months,2021-01-01
+2021-03-01,31,2021,3,Mar,Other months,2021-01-01
+2021-04-01,30,2021,4,Apr,Other months,2021-04-01
+2021-05-01,31,2021,5,May,Other months,2021-04-01
+2021-06-01,30,2021,6,Jun,Other months,2021-04-01
+2021-07-01,31,2021,7,Jul,Other months,2021-07-01
+2021-08-01,31,2021,8,Aug,Other months,2021-07-01
+2021-09-01,30,2021,9,Sep,Other months,2021-07-01
+2021-10-01,31,2021,10,Oct,Other months,2021-10-01
+2021-11-01,30,2021,11,Nov,Other months,2021-10-01
+2021-12-01,31,2021,12,Dec,Other months,2021-10-01
+2022-01-01,31,2022,1,Jan,Other months,2022-01-01
+2022-02-01,28,2022,2,Feb,Other months,2022-01-01
+2022-03-01,31,2022,3,Mar,Other months,2022-01-01
+2022-04-01,30,2022,4,Apr,Other months,2022-04-01
+2022-05-01,31,2022,5,May,Other months,2022-04-01
+2022-06-01,30,2022,6,Jun,Other months,2022-04-01
+2022-07-01,31,2022,7,Jul,Other months,2022-07-01
+2022-08-01,31,2022,8,Aug,Other months,2022-07-01
+2022-09-01,30,2022,9,Sep,Other months,2022-07-01
+2022-10-01,31,2022,10,Oct,Other months,2022-10-01
+2022-11-01,30,2022,11,Nov,Other months,2022-10-01
+2022-12-01,31,2022,12,Dec,Other months,2022-10-01
+2023-01-01,31,2023,1,Jan,Other months,2023-01-01
+2023-02-01,28,2023,2,Feb,Other months,2023-01-01
+2023-03-01,31,2023,3,Mar,Other months,2023-01-01
+2023-04-01,30,2023,4,Apr,Other months,2023-04-01
+2023-05-01,31,2023,5,May,Other months,2023-04-01
+2023-06-01,30,2023,6,Jun,Other months,2023-04-01
+2023-07-01,31,2023,7,Jul,Other months,2023-07-01
+2023-08-01,31,2023,8,Aug,Other months,2023-07-01
+2023-09-01,30,2023,9,Sep,Other months,2023-07-01
+2023-10-01,31,2023,10,Oct,Before the policy (Oct 2023 to Sep 2024),2023-10-01
+2023-11-01,30,2023,11,Nov,Before the policy (Oct 2023 to Sep 2024),2023-10-01
+2023-12-01,30,2023,12,Dec,Before the policy (Oct 2023 to Sep 2024),2023-10-01
+2024-01-01,31,2024,1,Jan,Before the policy (Oct 2023 to Sep 2024),2024-01-01
+2024-02-01,29,2024,2,Feb,Before the policy (Oct 2023 to Sep 2024),2024-01-01
+2024-03-01,31,2024,3,Mar,Before the policy (Oct 2023 to Sep 2024),2024-01-01
+2024-04-01,30,2024,4,Apr,Before the policy (Oct 2023 to Sep 2024),2024-04-01
+2024-05-01,31,2024,5,May,Before the policy (Oct 2023 to Sep 2024),2024-04-01
+2024-06-01,30,2024,6,Jun,Before the policy (Oct 2023 to Sep 2024),2024-04-01
+2024-07-01,31,2024,7,Jul,Before the policy (Oct 2023 to Sep 2024),2024-07-01
+2024-08-01,31,2024,8,Aug,Before the policy (Oct 2023 to Sep 2024),2024-07-01
+2024-09-01,30,2024,9,Sep,Before the policy (Oct 2023 to Sep 2024),2024-07-01
+2024-10-01,31,2024,10,Oct,Other months,2024-10-01
+2024-11-01,30,2024,11,Nov,Other months,2024-10-01
+2024-12-01,31,2024,12,Dec,Other months,2024-10-01
+2025-01-01,31,2025,1,Jan,Other months,2025-01-01
+2025-02-01,28,2025,2,Feb,Other months,2025-01-01
+2025-03-01,31,2025,3,Mar,Other months,2025-01-01
+2025-04-01,30,2025,4,Apr,Other months,2025-04-01
+2025-05-01,31,2025,5,May,Other months,2025-04-01
+2025-06-01,30,2025,6,Jun,Other months,2025-04-01
+2025-07-01,31,2025,7,Jul,Other months,2025-07-01
+2025-08-01,31,2025,8,Aug,Other months,2025-07-01
+2025-09-01,30,2025,9,Sep,Other months,2025-07-01
+2025-10-01,31,2025,10,Oct,Other months,2025-10-01
+2025-11-01,30,2025,11,Nov,Latest year (Nov 2025 to Oct 2026),2025-10-01
+2025-12-01,31,2025,12,Dec,Latest year (Nov 2025 to Oct 2026),2025-10-01
+2026-01-01,31,2026,1,Jan,Latest year (Nov 2025 to Oct 2026),2026-01-01
+2026-02-01,28,2026,2,Feb,Latest year (Nov 2025 to Oct 2026),2026-01-01
+2026-03-01,31,2026,3,Mar,Latest year (Nov 2025 to Oct 2026),2026-01-01
+2026-04-01,30,2026,4,Apr,Latest year (Nov 2025 to Oct 2026),2026-04-01
+2026-05-01,31,2026,5,May,Latest year (Nov 2025 to Oct 2026),2026-04-01
+2026-06-01,30,2026,6,Jun,Latest year (Nov 2025 to Oct 2026),2026-04-01
+2026-07-01,31,2026,7,Jul,Latest year (Nov 2025 to Oct 2026),2026-07-01
+2026-08-01,31,2026,8,Aug,Latest year (Nov 2025 to Oct 2026),2026-07-01
+2026-09-01,30,2026,9,Sep,Latest year (Nov 2025 to Oct 2026),2026-07-01
+2026-10-01,30,2026,10,Oct,Latest year (Nov 2025 to Oct 2026),2026-10-01
